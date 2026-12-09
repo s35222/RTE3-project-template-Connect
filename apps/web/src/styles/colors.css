@@ -1,30 +1,50 @@
-/* Własne tokeny Tailwinda – np. `--color-primary` daje klasy bg-primary, text-primary itd. */
 @theme {
-  /* Dodawanie kolorów */
-  /* --color-*: initial; wymusza tylko kolory zdefiniowane ręcznie, zalecane na późniejszych etapach implementacji */
-  --color-primary: #2851f7;
-  --color-primary-hover: #1f40d1;
-  --color-on-primary: #ffffff;
-  --color-background: #f5f6fa;
-  --color-surface: #ffffff;
-  --color-text: #1b1d24;
-  --color-text-muted: #6b7080;
-  --color-border: #d9dce5;
-  --color-danger: #d93025;
+  /* Kolory z kolekcji „Semantic” w Figmie (gr11_Gakko_Connect_VisualDirection).
+     Nazwa w Figmie: color/bg/canvas -> zmienna --color-bg-canvas -> klasa bg-bg-canvas */
 
-  /* Dodawanie fontów */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif; /* główny font */
+  /* Tła — color/bg/* */
+  --color-bg-canvas: #F2F2F0;
+  --color-bg-surface: #F4F4F4;
+  --color-bg-subtle: #F2F2F0;
+  --color-bg-highlight: #EFE8D2;
+  --color-bg-inverse: #1C1C1C;
+  --color-bg-inverse-subtle: #4A4A4A;
+  --color-bg-accent: #E30613;
+  --color-bg-error: #FCEBEC;
+  --color-bg-disabled: #D6D6D6;
+  --color-bg-divider: #D6D6D6;
+  --color-bg-skeleton: #D6D6D6;
 
-  /* Dodawanie tekstu */
-  --text-h1: 2.5rem; /* 40px */
-  --text-h1--line-heigth: 1.2; /* 120% */
-  --text-h1--font-weight: 700;
-  --text-h1--letter-spacing: -0.02em; /* -2% */
+  /* Tekst — color/text/* */
+  --color-text-primary: #1C1C1C;
+  --color-text-secondary: #4A4A4A;
+  --color-text-muted: #4A4A4A;
+  --color-text-inverse: #F4F4F4;
+  --color-text-accent: #E30613;
+  --color-text-accent-inverse: #E30613;
+  --color-text-error: #7A0A12;
+  --color-text-disabled: #8A8A8A;
 
-  /* Promienie i cienie */
-  --radius-card: 16px;
-  --shadow-card: 0 4px 16px 0 rgb(0 0 0 / 0.08);
+  /* Obrysy — color/border/* */
+  --color-border-default: #1C1C1C;
+  --color-border-subtle: #D6D6D6;
+  --color-border-muted: #8A8A8A;
+  --color-border-secondary: #4A4A4A;
+  --color-border-accent: #E30613;
+  --color-border-accent-strong: #7A0A12;
+  --color-border-error: #E30613;
+  --color-border-inverse: #F4F4F4;
 
-  /* Szerokość i dopasowania */
-  --container-app: 1280px;
+  /* Akcje — color/action/* */
+  --color-action-primary: #E30613;
+  --color-action-primary-hover: #7A0A12;
+  --color-action-secondary: #F4F4F4;
+  --color-action-secondary-hover: #EFE8D2;
+  --color-action-dark: #1C1C1C;
+  --color-action-dark-hover: #4A4A4A;
+  --color-action-disabled: #D6D6D6;
+
+  /* Kolory cieni — color/shadow/* (Cieniowiec używa ich w effects.css) */
+  --color-shadow-default: #1C1C1C;
+  --color-shadow-accent: #E30613;
 }
