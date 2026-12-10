@@ -1,3 +1,22 @@
 @theme {
-  /* zmienne */
+  /* Zaokrąglenia: radius/control, radius/card, radius/pill = 0 → rounded-none,
+     radius/full → rounded-full. Oba są wbudowane w Tailwind, więc bez tokenów. */
+
+  /* Cienie: style efektów z Figmy */
+  --shadow-twardy-s: 2px 2px 0 0 #1c1c1c;
+  --shadow-twardy-m: 4px 4px 0 0 #1c1c1c;
+  --shadow-twardy-l: 6px 6px 0 0 #1c1c1c;
+
+  --shadow-akcent-s: 2px 2px 0 0 #e30613;
+  --shadow-akcent-m: 4px 4px 0 0 #e30613;
+  --shadow-akcent-l: 6px 6px 0 0 #e30613;
+
+  /* Cienie spoza stylów: nowe nazwy, opisane w issue */
+  --shadow-twardy-xs: 3px 3px 0 0 #1c1c1c;
+  --shadow-twardy-xl: 8px 8px 0 0 #1c1c1c;
+  --shadow-akcent-xl: 8px 8px 0 0 #e30613;
+  --shadow-akcent-2xl: 10px 10px 0 0 #e30613;
+
+  /* Szerokość treści: 1280px / 16 */
+  --container-app: 80rem;
 }
