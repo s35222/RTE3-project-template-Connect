@@ -1,3 +1,80 @@
 @theme {
-  /* zmienne */
+  /* Fonty */
+  --font-sans: "Space Mono", ui-monospace, monospace;
+  --font-heading: "Kode Mono Variable", ui-monospace, monospace;
+
+  /* Nagłówek/Display – 56/64 */
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.143;
+  --text-display--font-weight: 700;
+
+  /* Nagłówek/H1 – 40/48 */
+  --text-h1: 2.5rem;
+  --text-h1--line-height: 1.2;
+  --text-h1--font-weight: 700;
+
+  /* Nagłówek/H2 – 32/40 */
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.25;
+  --text-h2--font-weight: 700;
+
+  /* Nagłówek/H3 – 24/32 */
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.333;
+  --text-h3--font-weight: 700;
+
+  /* Nagłówek/H4 – 20/28 */
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.4;
+  --text-h4--font-weight: 700;
+
+  /* Tekst/Duży – 16/26 */
+  --text-tekst-duzy: 1rem;
+  --text-tekst-duzy--line-height: 1.625;
+  --text-tekst-duzy--font-weight: 400;
+
+  /* Tekst/Bazowy – 13/20 */
+  --text-tekst-bazowy: 0.8125rem;
+  --text-tekst-bazowy--line-height: 1.538;
+  --text-tekst-bazowy--font-weight: 400;
+
+  /* Tekst/Bazowy pogrubiony – 13/20 */
+  --text-tekst-bazowy-bold: 0.8125rem;
+  --text-tekst-bazowy-bold--line-height: 1.538;
+  --text-tekst-bazowy-bold--font-weight: 700;
+
+  /* Tekst/Mały – 11/16 */
+  --text-tekst-maly: 0.6875rem;
+  --text-tekst-maly--line-height: 1.455;
+  --text-tekst-maly--font-weight: 400;
+
+  /* Etykieta/L – 13/20, 8% */
+  --text-etykieta-l: 0.8125rem;
+  --text-etykieta-l--line-height: 1.538;
+  --text-etykieta-l--font-weight: 700;
+  --text-etykieta-l--letter-spacing: 0.08em;
+
+  /* Etykieta/M – 12/16, 8% */
+  --text-etykieta-m: 0.75rem;
+  --text-etykieta-m--line-height: 1.333;
+  --text-etykieta-m--font-weight: 700;
+  --text-etykieta-m--letter-spacing: 0.08em;
+
+  /* Etykieta/S – 10/14, 10% */
+  --text-etykieta-s: 0.625rem;
+  --text-etykieta-s--line-height: 1.4;
+  --text-etykieta-s--font-weight: 700;
+  --text-etykieta-s--letter-spacing: 0.1em;
+
+  /* Przycisk/Duży – 13/20, 4% */
+  --text-przycisk-duzy: 0.8125rem;
+  --text-przycisk-duzy--line-height: 1.538;
+  --text-przycisk-duzy--font-weight: 700;
+  --text-przycisk-duzy--letter-spacing: 0.04em;
+
+  /* Przycisk/Mały – 11/16, 8% */
+  --text-przycisk-maly: 0.6875rem;
+  --text-przycisk-maly--line-height: 1.455;
+  --text-przycisk-maly--font-weight: 700;
+  --text-przycisk-maly--letter-spacing: 0.08em;
 }
