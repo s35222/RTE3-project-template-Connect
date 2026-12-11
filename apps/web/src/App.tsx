@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ComponentsGallery } from './components/ComponentsGallery'
 import { TokensGallery } from './components/TokensGallery'
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
       </button>
 
       <TokensGallery />
+      <ComponentsGallery />
     </main>
   )
 }
