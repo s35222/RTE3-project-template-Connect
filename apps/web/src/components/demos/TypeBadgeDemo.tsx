@@ -1,3 +1,10 @@
+import { TypeBadge } from '../ui/TypeBadge'
+
 export function TypeBadgeDemo() {
-  return <p>TypeBadge - w trakcie</p>
+  return (
+    <div className='flex flex-wrap items-center gap-4'>
+      <TypeBadge />
+      <TypeBadge variant='offering' />
+    </div>
+  )
 }
