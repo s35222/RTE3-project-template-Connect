@@ -1,3 +1,25 @@
 @layer base {
-  /* style */
+  body {
+    @apply bg-bg-canvas font-sans text-tekst-bazowy text-text-primary;
+  }
+
+  h1 {
+    @apply font-heading text-h1;
+  }
+
+  h2 {
+    @apply font-heading text-h2;
+  }
+
+  h3 {
+    @apply font-heading text-h3;
+  }
+
+  h4 {
+    @apply font-heading text-h4;
+  }
+
+  a {
+    @apply text-text-accent underline;
+  }
 }
