@@ -1,6 +1,6 @@
 @theme {
-  /* Kolory z kolekcji „Semantic” w Figmie (gr11_Gakko_Connect_VisualDirection).
-     Nazwa w Figmie: color/bg/canvas -> zmienna --color-bg-canvas -> klasa bg-bg-canvas */
+  /* Kolory z Figmy – strona "Style tiles v2 (aktualne)".
+     Nazwa w Figmie: color/bg/surface -> zmienna --color-bg-surface -> klasa bg-bg-surface */
 
   /* Tła — color/bg/* */
   --color-bg-canvas: #f2f2f0;
@@ -10,10 +10,7 @@
   --color-bg-inverse: #1c1c1c;
   --color-bg-inverse-subtle: #4a4a4a;
   --color-bg-accent: #e30613;
-  --color-bg-error: #fcebec;
-  --color-bg-disabled: #d6d6d6;
   --color-bg-divider: #d6d6d6;
-  --color-bg-skeleton: #d6d6d6;
 
   /* Tekst — color/text/* */
   --color-text-primary: #1c1c1c;
@@ -21,30 +18,20 @@
   --color-text-muted: #4a4a4a;
   --color-text-inverse: #f4f4f4;
   --color-text-accent: #e30613;
-  --color-text-accent-inverse: #e30613;
-  --color-text-error: #7a0a12;
-  --color-text-disabled: #8a8a8a;
 
   /* Obrysy — color/border/* */
   --color-border-default: #1c1c1c;
   --color-border-subtle: #d6d6d6;
   --color-border-muted: #8a8a8a;
-  --color-border-secondary: #4a4a4a;
   --color-border-accent: #e30613;
-  --color-border-accent-strong: #7a0a12;
-  --color-border-error: #e30613;
   --color-border-inverse: #f4f4f4;
 
   /* Akcje — color/action/* */
-  --color-action-primary: #e30613;
-  --color-action-primary-hover: #7a0a12;
-  --color-action-secondary: #f4f4f4;
-  --color-action-secondary-hover: #efe8d2;
-  --color-action-dark: #1c1c1c;
-  --color-action-dark-hover: #4a4a4a;
+  --color-action-primary-default: #e30613;
+  --color-action-secondary-default: #f4f4f4;
   --color-action-disabled: #d6d6d6;
 
-  /* Kolory cieni — color/shadow/* (Cieniowiec używa ich w effects.css) */
+  /* Kolory cieni — color/shadow/* */
   --color-shadow-default: #1c1c1c;
   --color-shadow-accent: #e30613;
 }

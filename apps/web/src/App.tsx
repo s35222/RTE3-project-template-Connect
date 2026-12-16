@@ -16,7 +16,7 @@ function App() {
       </div>
       <button
         type='button'
-        className='border border-border-default bg-action-primary px-4 py-2 text-przycisk-duzy text-text-inverse shadow-twardy-s hover:bg-action-primary-hover'
+        className='border border-border-default bg-action-primary-default px-4 py-2 text-przycisk uppercase text-text-inverse shadow-twardy-s hover:bg-bg-inverse hover:shadow-akcent-m'
         onClick={() => setCount((c) => c + 1)}
       >
         Count is {count}
