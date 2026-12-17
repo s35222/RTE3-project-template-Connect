@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { FlyerCard } from '../components/FlyerCard'
 import { Chip } from '../components/ui/Chip'
 import { TextField } from '../components/ui/TextField'
 import { getFlyers } from '../data/api'
@@ -49,13 +50,22 @@ export function HomeScreen({ onNavigate }: ScreenProps) {
           />
 
           <div className='flex flex-wrap gap-2'>
-            <Chip variant={type === 'all' ? 'filterSelected' : 'filter'} onClick={() => setType('all')}>
+            <Chip
+              variant={type === 'all' ? 'filterSelected' : 'filter'}
+              onClick={() => setType('all')}
+            >
               Wszystkie
             </Chip>
-            <Chip variant={type === 'seeking' ? 'filterSelected' : 'filter'} onClick={() => setType('seeking')}>
+            <Chip
+              variant={type === 'seeking' ? 'filterSelected' : 'filter'}
+              onClick={() => setType('seeking')}
+            >
               Szukam
             </Chip>
-            <Chip variant={type === 'offering' ? 'filterSelected' : 'filter'} onClick={() => setType('offering')}>
+            <Chip
+              variant={type === 'offering' ? 'filterSelected' : 'filter'}
+              onClick={() => setType('offering')}
+            >
               Oferuję
             </Chip>
           </div>
@@ -74,14 +84,14 @@ export function HomeScreen({ onNavigate }: ScreenProps) {
         </div>
 
         <div className='mt-12 flex items-end justify-between'>
-  <div className='flex flex-col gap-2'>
-    <p className='text-etykieta uppercase text-text-accent'>Tablica ogłoszeń</p>
-    <h2 className='font-heading text-h1 text-text-inverse'>Coś ci wpadło w oko?</h2>
-  </div>
-  <p className='text-tekst-maly text-text-inverse'>
-    Pokazano {flyers.length} z {all.length} ogłoszeń
-  </p>
-</div>
+          <div className='flex flex-col gap-2'>
+            <p className='text-etykieta uppercase text-text-accent'>Tablica ogłoszeń</p>
+            <h2 className='font-heading text-h1 text-text-inverse'>Coś ci wpadło w oko?</h2>
+          </div>
+          <p className='text-tekst-maly text-text-inverse'>
+            Pokazano {flyers.length} z {all.length} ogłoszeń
+          </p>
+        </div>
 
         {flyers.length === 0 && (
           <div className='flex max-w-md flex-col gap-2 border-2 border-border-default bg-bg-surface p-6'>
@@ -94,14 +104,7 @@ export function HomeScreen({ onNavigate }: ScreenProps) {
 
         <div className='grid grid-cols-4 items-start gap-8'>
           {flyers.map((f) => (
-            <button
-              key={f.id}
-              type='button'
-              onClick={() => onNavigate('details', f.id)}
-              className='bg-bg-surface p-4 text-left'
-            >
-              Tu będzie FlyerCard: {f.title}
-            </button>
+            <FlyerCard key={f.id} flyer={f} onSelect={(id) => onNavigate('details', id)} />
           ))}
         </div>
       </div>
