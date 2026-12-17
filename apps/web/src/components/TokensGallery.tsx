@@ -1,5 +1,4 @@
 const bgColors = [
-  'bg-bg-canvas',
   'bg-bg-surface',
   'bg-bg-subtle',
   'bg-bg-highlight',
