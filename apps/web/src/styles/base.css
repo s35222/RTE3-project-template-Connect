@@ -1,6 +1,6 @@
 @layer base {
   body {
-    @apply bg-bg-canvas font-sans text-tekst-bazowy text-text-primary;
+    @apply bg-bg-subtle font-sans text-tekst-bazowy text-text-primary;
   }
 
   h1 {
