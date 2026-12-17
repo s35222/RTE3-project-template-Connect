@@ -23,7 +23,7 @@ export function FlyerCard({ flyer, onSelect }: FlyerCardProps) {
   const torn = Math.min(flyer.applications, TABS.length)
 
   return (
-    <article className='relative flex w-full max-w-vs flex-col border-2 border-border-default bg-bg-surface shadow-twardy-m'>
+    <article className='relative flex w-full max-w-xs flex-col border-2 border-border-default bg-bg-surface shadow-twardy-m'>
       <div className='absolute -top-3.5 left-1/2 -translate-x-1/2'>
         <Pin variant={flyer.type} />
       </div>
@@ -35,8 +35,16 @@ export function FlyerCard({ flyer, onSelect }: FlyerCardProps) {
         <span className='text-etykieta text-text-inverse'>#{flyer.number}</span>
       </div>
 
-      <div className='flex flex-l flex-col gap-3 p-4'>
-        <h2 className='line-clamp-2 font-heading text-h2 text-text-primary'>{flyer.title}</h2>
+      <div className='flex flex-1 flex-col gap-3 p-4'>
+        <h2 className='font-heading text-h2 text-text-primary'>
+          <button
+            type='button'
+            onClick={() => onSelect(flyer.id)}
+            className='line-clamp-2 cursor-pointer text-left hover:text-text-accent'
+          >
+            {flyer.title}
+          </button>
+        </h2>
         <p className='line-clamp-3 text-text-secondary'>{flyer.summary}</p>
         <p className='truncate text-tekst-maly text-text-muted'>
           {flyer.author} · {flyer.addedAt}
