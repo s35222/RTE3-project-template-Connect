@@ -1,6 +1,14 @@
-import type { Product } from '../types'
+import type { Flyer, User } from '../types'
+import { currentUser, flyers } from './flyers'
 
-export async function getProducts(): Promise<Product[]> {
-  const res = await fetch(`${import.meta.env.BASE_URL}mock/products.json`)
-  return res.json()
+export function getFlyers(): Flyer[] {
+  return flyers
+}
+
+export function getFlyer(id: string): Flyer | undefined {
+  return flyers.find((f) => f.id === id)
+}
+
+export function getCurrentUser(): User {
+  return currentUser
 }

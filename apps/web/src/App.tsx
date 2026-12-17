@@ -1,30 +1,32 @@
 import { useState } from 'react'
-import { ComponentsGallery } from './components/ComponentsGallery'
-import { TokensGallery } from './components/TokensGallery'
+import { ApplyScreen } from './screens/ApplyScreen'
+import { DetailsScreen } from './screens/DetailsScreen'
+import { GalleryScreen } from './screens/GalleryScreen'
+import { HomeScreen } from './screens/HomeScreen'
+import type { Screen } from './types'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [screen, setScreen] = useState<Screen>('home')
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+
+  function navigate(next: Screen, id?: string) {
+    setScreen(next)
+    if (id) {
+      setSelectedId(id)
+    }
+    window.scrollTo(0, 0)
+  }
+
+  const screenProps = { selectedId, onNavigate: navigate }
 
   return (
-    <main className='flex min-h-screen flex-col items-center gap-6 bg-bg-canvas p-8 text-text-primary'>
-      <div className='text-center'>
-        <h1 className='font-heading text-h1'>Get started</h1>
-        <p className='mt-2 text-text-secondary'>
-          Edit <code className='border border-border-subtle bg-bg-surface px-1'>src/App.tsx</code>{' '}
-          and save to test Hot Reload
-        </p>
-      </div>
-      <button
-        type='button'
-        className='border border-border-default bg-action-primary-default px-4 py-2 text-przycisk uppercase text-text-inverse shadow-twardy-s hover:bg-bg-inverse hover:shadow-akcent-m'
-        onClick={() => setCount((c) => c + 1)}
-      >
-        Count is {count}
-      </button>
-
-      <TokensGallery />
-      <ComponentsGallery />
-    </main>
+    <>
+      <p>Tu będzie Navigation</p>
+      {screen === 'home' && <HomeScreen {...screenProps} />}
+      {screen === 'details' && <DetailsScreen {...screenProps} />}
+      {screen === 'apply' && <ApplyScreen {...screenProps} />}
+      {screen === 'gallery' && <GalleryScreen />}
+    </>
   )
 }
 
