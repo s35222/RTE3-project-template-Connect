@@ -36,14 +36,14 @@ export function FlyerCard({ flyer, onSelect }: FlyerCardProps) {
       </div>
 
       <div className='flex flex-1 flex-col gap-3 p-4'>
-        <h2 className='font-heading text-h2 text-text-primary'>
+        <h2 className='group relative font-heading text-h2 text-text-primary'>
+          <span className='line-clamp-2 group-hover:text-text-accent'>{flyer.title}</span>
           <button
             type='button'
             onClick={() => onSelect(flyer.id)}
-            className='line-clamp-2 cursor-pointer text-left hover:text-text-accent'
-          >
-            {flyer.title}
-          </button>
+            aria-label={`Zobacz ogłoszenie: ${flyer.title}`}
+            className='absolute inset-0 cursor-pointer'
+          />
         </h2>
         <p className='line-clamp-3 text-text-secondary'>{flyer.summary}</p>
         <p className='truncate text-tekst-maly text-text-muted'>
