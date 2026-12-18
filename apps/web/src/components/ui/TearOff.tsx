@@ -9,7 +9,7 @@ export function TearOff({ torn = false, type = 'button', className = '', ...prop
     <button
       type={type}
       disabled={torn}
-      className={`inline-flex h-22 w-11.5 items-center justify-center border border-dashed ${torn ? 'cursor-default border-border-muted' : 'border-border-default bg-bg-surface text-text-primary'} ${className}`}
+      className={`inline-flex h-22 w-11.5 items-center justify-center border border-dashed ${torn ? 'cursor-default border-border-muted' : 'cursor-pointer border-border-default bg-bg-surface text-text-primary hover:border-solid hover:bg-bg-accent hover:text-text-inverse focus-visible:border-solid focus-visible:bg-bg-accent focus-visible:text-text-inverse focus-visible:outline-none'} ${className}`}
       {...props}
     >
       {torn ? (

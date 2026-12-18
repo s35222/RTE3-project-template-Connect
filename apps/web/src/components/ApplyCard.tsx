@@ -1,126 +1,117 @@
+import type { Flyer, User } from '../types'
 import { Button } from './ui/Button'
+import { Chip } from './ui/Chip'
+import { Pin } from './ui/Pin'
 
-export interface ApplyCardProps {
-  /** Tytuł ogłoszenia */
-  title: string
-  /** Autor i dane ogłoszenia (np. "Jan Kowalski · Zarządzanie · rok 2") */
-  authorMeta: string
-  /** Imię w odmianie celownika do nagłówka (np. "JANOWI") */
-  recipientDative: string
-  /** Imię do akapitu informacyjnego (np. "Jan") */
-  recipientFirstName: string
-  /** Inicjały użytkownika w czerwonym kwadracie */
-  applicantInitials: string
-  /** Nazwa użytkownika */
-  applicantName: string
-  /** Podpis pod nazwą użytkownika */
-  applicantMeta: string
-  /** Link do portfolio */
-  portfolioUrl: string
-  /** Akcje */
-  onClose?: () => void
-  onCancel?: () => void
-  onChangePortfolio?: () => void
-  onSubmit?: () => void
+type ApplyCardProps = {
+  flyer: Flyer
+  user: User
+  sent?: boolean
+  onCancel: () => void
+  onSubmit: () => void
+  onBack: () => void
+  onMessage: () => void
 }
 
 export function ApplyCard({
-  title,
-  authorMeta,
-  recipientDative,
-  recipientFirstName,
-  applicantInitials,
-  applicantName,
-  applicantMeta,
-  portfolioUrl,
-  onClose,
+  flyer,
+  user,
+  sent = false,
   onCancel,
-  onChangePortfolio,
   onSubmit,
+  onBack,
+  onMessage,
 }: ApplyCardProps) {
+  const firstName = flyer.author.split(' ')[0]
+
+  // Wersja po wysłaniu: „Gotowe.”
+  if (sent) {
+    return (
+      <article className='relative flex w-full max-w-md flex-col border-2 border-border-default bg-bg-surface shadow-twardy-m'>
+        <div className='absolute -top-3.5 left-1/2 -translate-x-1/2'>
+          <Pin variant='neutral' />
+        </div>
+        <p className='bg-bg-inverse px-6 py-4 text-etykieta uppercase text-text-inverse'>
+          Zgłoszenie wysłane
+        </p>
+        <div className='flex flex-col gap-4 p-6'>
+          <h2 className='font-heading text-h1'>
+            Gotowe<span className='text-text-accent'>.</span>
+          </h2>
+          <p className='text-text-secondary'>
+            {flyer.author} dostaje Twoje zgłoszenie razem z profilem i portfolio.
+          </p>
+          <p className='flex items-center gap-2 text-etykieta uppercase'>
+            Status <span className='bg-bg-highlight px-2 py-1'>Wysłane</span>
+          </p>
+          <p className='text-tekst-maly text-text-secondary'>
+            Gdy autor wybierze osobę do projektu, zobaczysz to w Moich zgłoszeniach.
+          </p>
+          <Button onClick={onBack} className='w-full'>
+            Wróć na tablicę →
+          </Button>
+          <Button variant='secondary' onClick={onMessage} className='w-full'>
+            Napisz do autora
+          </Button>
+        </div>
+      </article>
+    )
+  }
+
+  // Wersja przed wysłaniem: „Zgłoś się”
   return (
-    <div className='relative w-full max-w-[640px] -rotate-[1deg] border-[3px] border-border-accent bg-bg-surface shadow-[8px_8px_0_0_var(--color-shadow-accent)]'>
-      {/* Czerwony nagłówek */}
-      <header className='flex items-center justify-between bg-bg-accent px-6 py-4 text-text-inverse'>
-        <h2 className='font-heading text-h2 font-bold uppercase tracking-wider'>ZGŁOŚ SIĘ</h2>
+    <article className='relative flex w-full max-w-xl flex-col border-2 border-border-default bg-bg-surface shadow-akcent-m'>
+      <div className='absolute -top-3.5 left-1/2 -translate-x-1/2'>
+        <Pin variant='neutral' />
+      </div>
 
-        <button
-          type='button'
-          onClick={onClose}
-          className='cursor-pointer border border-border-inverse px-3 py-1.5 font-sans text-etykieta uppercase text-text-inverse transition-colors hover:bg-bg-surface hover:text-text-accent'
-        >
-          × ZAMKNIJ
-        </button>
-      </header>
+      <div className='flex items-center justify-between gap-4 bg-bg-accent px-6 py-5'>
+        <h2 className='font-heading text-h1 text-text-inverse'>Zgłoś się</h2>
+        <Button variant='secondary' onClick={onCancel}>
+          × Zamknij
+        </Button>
+      </div>
 
-      {/* Główna treść */}
-      <div className='p-6 sm:p-8'>
-        {/* Sekcja: Do ogłoszenia */}
-        <div>
-          <p className='font-sans text-etykieta uppercase text-text-accent'>DO OGŁOSZENIA</p>
-          <h3 className='mt-1 font-heading text-h2 font-bold text-text-primary'>{title}</h3>
-          <p className='mt-1 font-sans text-tekst-bazowy text-text-secondary'>{authorMeta}</p>
+      <div className='flex flex-col gap-4 p-6'>
+        <div className='flex flex-col gap-1'>
+          <p className='text-etykieta uppercase text-text-accent'>Do ogłoszenia</p>
+          <p className='line-clamp-2 font-heading text-h2'>{flyer.title}</p>
+          <p className='truncate text-tekst-maly text-text-secondary'>
+            {flyer.author} · {flyer.authorInfo}
+          </p>
         </div>
 
-        <hr className='my-6 border-0 border-t border-dashed border-border-default' />
+        <div className='flex flex-col gap-3 border-t border-border-subtle pt-4'>
+          <p className='text-etykieta uppercase text-text-accent'>Wyślemy autorowi</p>
 
-        {/* Sekcja: Wyślemy ... */}
-        <div>
-          <p className='mb-3 font-sans text-etykieta uppercase text-text-accent'>
-            WYŚLEMY {recipientDative}
-          </p>
-
-          {/* Karta profilu */}
-          <div className='flex items-center gap-4 border border-border-default bg-bg-surface p-4'>
-            <div className='flex h-12 w-12 shrink-0 items-center justify-center bg-bg-accent font-heading text-tekst-pogrubiony text-text-inverse shadow-twardy-m'>
-              {applicantInitials}
-            </div>
-            <div>
-              <p className='font-heading text-h2 leading-tight text-text-primary'>
-                {applicantName}
-              </p>
-              <p className='mt-0.5 font-sans text-tekst-bazowy text-text-secondary'>
-                {applicantMeta}
+          <div className='flex items-center gap-3 border border-border-muted bg-bg-subtle p-3'>
+            <Chip variant='avatar'>{user.initials}</Chip>
+            <div className='min-w-0'>
+              <p className='truncate text-tekst-pogrubiony'>{user.name}</p>
+              <p className='truncate text-tekst-maly text-text-secondary'>
+                Twój profil · {user.info}
               </p>
             </div>
           </div>
 
-          {/* Karta portfolio */}
-          <div className='mt-3 flex items-center justify-between gap-4 border border-border-default bg-bg-surface p-4'>
-            <div>
-              <p className='font-sans text-etykieta uppercase text-text-secondary'>PORTFOLIO</p>
-              <p className='mt-1 font-sans text-tekst-pogrubiony text-text-primary'>
-                {portfolioUrl}
-              </p>
-            </div>
-
-            <button
-              type='button'
-              onClick={onChangePortfolio}
-              className='cursor-pointer font-sans text-tekst-pogrubiony text-text-accent hover:underline'
-            >
-              Zmień
-            </button>
+          <div className='flex flex-col gap-1 border border-border-muted bg-bg-subtle p-3'>
+            <p className='text-etykieta uppercase text-text-secondary'>Portfolio</p>
+            <p className='truncate text-tekst-pogrubiony'>{user.portfolio}</p>
           </div>
 
-          {/* Opis informacyjny */}
-          <p className='mt-6 font-sans text-tekst-bazowy text-text-secondary'>
-            {recipientFirstName} od razu zobaczy Twoje zgłoszenie. Status sprawdzisz w Moich
-            zgłoszeniach, a rozmowę możesz zacząć kiedy chcesz w Wiadomościach.
+          <p className='text-tekst-maly text-text-secondary'>
+            {firstName} od razu zobaczy Twoje zgłoszenie. Status sprawdzisz w Moich zgłoszeniach, a
+            rozmowę zaczniesz w Wiadomościach.
           </p>
         </div>
       </div>
 
-      {/* Stopka z przyciskami */}
-      <footer className='flex items-center justify-between gap-4 border-t border-dashed border-border-default px-6 py-5 sm:px-8'>
+      <div className='flex flex-wrap justify-between gap-4 border-t border-border-subtle px-6 py-4'>
         <Button variant='secondary' onClick={onCancel}>
-          ANULUJ
+          Anuluj
         </Button>
-
-        <Button variant='primary' onClick={onSubmit}>
-          WYŚLIJ ZGŁOSZENIE →
-        </Button>
-      </footer>
-    </div>
+        <Button onClick={onSubmit}>Wyślij zgłoszenie →</Button>
+      </div>
+    </article>
   )
 }
