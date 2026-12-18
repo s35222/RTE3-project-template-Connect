@@ -21,7 +21,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex h-11 items-center justify-center whitespace-nowrap border-2 border-border-default px-6 text-przycisk uppercase shadow-twardy-m enabled:hover:shadow-akcent-m focus-visible:shadow-akcent-m focus-visible:outline-none disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-action-disabled disabled:text-text-secondary disabled:shadow-none ${variants[variant]} ${className}`}
+      className={`inline-flex h-11 items-center justify-center whitespace-nowrap border-2 border-border-default px-6 text-przycisk uppercase shadow-twardy-m enabled:cursor-pointer enabled:hover:shadow-akcent-m focus-visible:shadow-akcent-m focus-visible:outline-none disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-action-disabled disabled:text-text-secondary disabled:shadow-none ${variants[variant]} ${className}`}
       {...props}
     />
   )

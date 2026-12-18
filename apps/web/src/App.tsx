@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Navigation } from './components/Navigation'
+import { getCurrentUser } from './data/api'
 import { ApplyScreen } from './screens/ApplyScreen'
 import { DetailsScreen } from './screens/DetailsScreen'
 import { GalleryScreen } from './screens/GalleryScreen'
@@ -21,7 +23,11 @@ function App() {
 
   return (
     <>
-      <p>Tu będzie Navigation</p>
+      <Navigation
+        user={getCurrentUser()}
+        onLogoClick={() => navigate('home')}
+        onNewFlyerClick={() => console.log('dodawanie ogłoszeń jest poza główną ścieżką')}
+      />
       {screen === 'home' && <HomeScreen {...screenProps} />}
       {screen === 'details' && <DetailsScreen {...screenProps} />}
       {screen === 'apply' && <ApplyScreen {...screenProps} />}
